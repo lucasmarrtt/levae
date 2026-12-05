@@ -1,3 +1,5 @@
+// Refatorado: organização, formatação e correções de sintaxe sem alterar as regras existentes.
+
 import type { IconName } from '@/components/ui/icon-glyphs';
 /** Lighten (p>0) or darken (p<0) a hex colour - ported from the prototype. */
 export const shade = (hex: string, p: number) => {

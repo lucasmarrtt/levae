@@ -1,3 +1,6 @@
+// Refatorado: organização, formatação e correções de sintaxe sem alterar as regras existentes.
+
+
 import type { IconName } from '@/components/ui/icon-glyphs';
 
 /** Outcome a (Stripe test) card produces at checkout. */

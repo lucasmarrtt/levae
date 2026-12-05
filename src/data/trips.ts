@@ -1,3 +1,5 @@
+// Refatorado: organização, formatação e correções de sintaxe sem alterar as regras existentes.
+
 import { fmtT, ini, parseT } from '@/lib/format';
 import { carLabel, vOf } from './vehicles';
 

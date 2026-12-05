@@ -1,3 +1,6 @@
+// Refatorado: organização, formatação e correções de sintaxe sem alterar as regras existentes.
+
+
 import type { Pt } from '@/lib/geo';
 
 /**
