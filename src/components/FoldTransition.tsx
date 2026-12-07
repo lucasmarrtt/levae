@@ -1,3 +1,5 @@
+// Refatorado: organização, formatação e correções de sintaxe sem alterar as regras existentes.
+
 import { useHinge } from 'expo-hinge';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';

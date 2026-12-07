@@ -7,9 +7,13 @@ import { Icon } from '@/components/ui/icon';
 import { BottomBar, Screen, ScreenHeader } from '@/components/ui/layout';
 import { ListGroup, ListRow, SectionLabel } from '@/components/ui/list';
 import { UserAvatar } from '@/components/ui/misc';
+
+import { Button } from '@/components/ui/press';
+
 import { Eyebrow, T } from '@/components/ui/text';
 import { useKeyboardShown } from '@/hooks/useKeyboardShown';
 import { fullName, useApp } from '@/store/app';
+import { toast } from '@/store/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function Index() {
@@ -39,6 +43,12 @@ export default function Index() {
             placeholderTextColor={c.text3}
             className="h-12 rounded-2xl bg-surface-2 px-4 font-b5 text-text-1"
           />
+          <Button
+            title="Show a toast"
+            icon="notifications"
+            onPress={() => toast('Saved', 'Toasts drop in from the top',
+            'check_circle')}
+            />
         </BottomBar>
       }
     >

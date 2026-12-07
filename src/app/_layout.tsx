@@ -20,6 +20,10 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { FoldTransition } from '@/components/FoldTransition';
+import { SheetHost } from '@/components/sheet/SheetHost';
+import { ToastHost } from '@/components/ToastHost';
+
 import { ICON_FONTS } from '@/components/ui/icon';
 import { useApp } from '@/store/app';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -70,24 +74,20 @@ function RootNavigator() {
   }, [c.bg]);
 
   return (
+    <FoldTransition>
     <Stack
       screenOptions={{
-        headerShown: false,
-        animation: 'slide_from_right',
-        gestureEnabled: true,
-        fullScreenGestureEnabled: true,
-        contentStyle: {
-          backgroundColor: c.bg,
-        },
-      }}
-    >
-      <Stack.Screen
-        name="index"
-        options={{
-          animation: 'none',
-        }}
-      />
+      headerShown: false,
+      animation: 'slide_from_right',
+      gestureEnabled: true,
+      fullScreenGestureEnabled: true,
+      contentStyle: { backgroundColor: c.bg },
+      }}>
+    <Stack.Screen name="index" options={{ animation: 'none' }} />
     </Stack>
+    <SheetHost />
+    <ToastHost />
+    </FoldTransition>
   );
 }
 
