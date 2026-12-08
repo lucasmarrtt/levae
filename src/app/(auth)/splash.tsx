@@ -24,7 +24,9 @@ const STAGES: [number, number][] = [
   [2900, 4],
 ];
 
-const TO_WELCOME = 3650;
+const CURTAIN_DELAY = 120;
+const CURTAIN_DURATION = 720;
+const TO_WELCOME = 2900 + CURTAIN_DELAY + CURTAIN_DURATION + 80;
 
 const LETTERS = 'Levaê'.split('');
 const LETTER = 76;
@@ -54,10 +56,10 @@ export default function SplashScreen() {
     return () => timers.forEach(clearTimeout);
   }, [router]);
 
-  const k = w / 390;
   const lettersTop = h * 0.16;
   const roadTop = h / 2 - 30;
   const driving = stage >= 1;
+  const showTagline = stage >= 3;
 
   return (
     <AuthFrame dark>
@@ -294,8 +296,8 @@ export default function SplashScreen() {
             textTransform: 'uppercase',
             color: 'rgba(255,255,255,0.62)',
             includeFontPadding: false,
-            opacity: stage === 3 ? 1 : 0,
-            transform: [{ translateY: stage === 3 ? 0 : 10 }],
+            opacity: showTagline ? 1 : 0,
+            transform: [{ translateY: showTagline ? 0 : 10 }],
             transitionProperty: ['opacity', 'transform'],
             transitionDuration: [500, 600],
             transitionTimingFunction: ['ease', EZ.ez],
@@ -314,8 +316,8 @@ export default function SplashScreen() {
             transformOrigin: 'left center',
             transform: [{ scaleX: stage >= 4 ? 1 : 0 }],
             transitionProperty: 'transform',
-            transitionDuration: 720,
-            transitionDelay: 120,
+            transitionDuration: CURTAIN_DURATION,
+            transitionDelay: CURTAIN_DELAY,
             transitionTimingFunction: EZ.wipe,
           },
         ]}

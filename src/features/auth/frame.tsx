@@ -51,23 +51,19 @@ export function AuthFrame({
       <StatusBar style={dark || night ? 'light' : 'dark'} />
 
       <View
-        style={
+        style={[
+          {
+            flex: 1,
+            width: wide ? w : '100%',
+            overflow: 'hidden',
+            backgroundColor: bg,
+          },
           wide
             ? {
-                flex: 1,
-                width: w,
                 boxShadow: '0px 0px 0px 1px rgba(127,127,127,0.18)',
               }
-            : { flex: 1 }
-        }
-      />
-
-      <View
-        style={{
-          flex: 1,
-          overflow: 'hidden',
-          backgroundColor: bg,
-        }}
+            : null,
+        ]}
       >
         {children}
       </View>
