@@ -84,6 +84,7 @@ function RootNavigator() {
       contentStyle: { backgroundColor: c.bg },
       }}>
     <Stack.Screen name="index" options={{ animation: 'none' }} />
+    <Stack.Screen name="(auth)" options={{ animation: 'fade', gestureEnabled: false, contentType: { backgroundColor: '#000000' } }} />
     </Stack>
     <SheetHost />
     <ToastHost />
